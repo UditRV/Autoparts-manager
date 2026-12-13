@@ -1,0 +1,24 @@
+# /etc/systemd/system/autoparts.service  ->  sudo systemctl daemon-reload && sudo systemctl enable --now autoparts
+[Unit]
+Description=AutoParts Manager
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=autoparts
+Group=autoparts
+WorkingDirectory=/opt/autoparts-manager/server
+EnvironmentFile=/etc/autoparts/env
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=3
+# hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/autoparts
+
+[Install]
+WantedBy=multi-user.target

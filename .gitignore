@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+client/dist/
+backups/
+*.log
+server/tests/.backups/
+client/.test-backups/
+.DS_Store
+coverage/

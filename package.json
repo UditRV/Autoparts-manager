@@ -1,0 +1,26 @@
+{
+  "name": "autoparts-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AutoParts Manager - inventory, GST billing and accounts for an automotive spare-parts shop",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "migrate": "npm run migrate -w server",
+    "seed": "npm run seed -w server --",
+    "create-owner": "npm run create-owner -w server",
+    "test": "npm run test -w shared && npm run test -w server && npm run test -w client",
+    "seed:demo": "npm run seed -w server -- --demo",
+    "smoke": "node scripts/smoke.mjs"
+  }
+}

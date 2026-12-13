@@ -1,0 +1,29 @@
+# One-command install:  cp .env.example .env  (edit passwords!)  &&  docker compose up -d --build
+# Then create the owner:  docker compose exec app node server/src/scripts/create-owner.js
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-autoparts}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-autoparts}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-autoparts}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-autoparts}
+      BACKUP_DIR: /data/backups
+    ports: ["127.0.0.1:4000:4000"]   # put nginx/Caddy (HTTPS) in front; do not expose this port publicly
+    volumes: [appdata:/data]
+volumes:
+  pgdata:
+  appdata:
