@@ -1,7 +1,32 @@
 # AutoParts Manager
 
-Inventory, GST billing and accounts for an automotive spare-parts shop — in **English and Marathi**.
-Self-hosted: React + Vite frontend, Node.js + Express backend, PostgreSQL database. No third-party platform needed.
+![CI](https://github.com/UditRV/Autoparts-manager/actions/workflows/test.yml/badge.svg)
+![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%2B-4169E1?logo=postgresql&logoColor=white)
+![Languages](https://img.shields.io/badge/Interface-English%20%7C%20Marathi-blue)
+
+A self-hosted inventory, GST billing and accounts application built for automotive spare-parts shops. The interface supports **English and Marathi**.
+
+**Stack:** React + Vite · Node.js + Express · PostgreSQL
+
+## Project guide
+
+- [Features](#what-it-does)
+- [Architecture](#tech-and-layout)
+- [Requirements](#requirements)
+- [Local development](#local-development)
+- [Tests](#tests)
+- [Production deployment](#production-install)
+- [First-time shop setup](#first-time-setup-in-the-app-as-owner)
+- [Backups and restore](#backups-and-restore--please-set-this-up-on-day-one)
+- [Roles and permissions](#roles)
+- [GST and invoice rules](#bills-numbering-and-gst--things-worth-knowing)
+- [Security notes](#security-notes)
+- [Troubleshooting](#troubleshooting)
+- [Known limitations](#known-limitations-honest-list)
+
+> **Deployment note:** This repository contains the application source and deployment examples. It is not a hosted public demo. Configure your own database, environment variables, HTTPS and owner account before using it with real shop data.
+
 
 ## What it does
 
